@@ -9,7 +9,7 @@ export default defineConfig({
     ignorePatterns: [],
   },
   lint: {
-    plugins: ["react", "typescript", "oxc"],
+    plugins: ["react", "typescript", "oxc", "import"],
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     options: {
       typeAware: true,
@@ -29,6 +29,7 @@ export default defineConfig({
       "react/rules-of-hooks": "error",
       "react/only-export-components": ["error", { allowConstantExport: true }],
       "vite-plus/prefer-vite-plus-imports": "error",
+      "import/extensions": ["error", "always", { ignorePackages: true }],
     },
   },
   test: {
