@@ -10,7 +10,10 @@ export default defineConfig({
   },
   lint: {
     plugins: ["react", "typescript", "oxc", "import"],
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    jsPlugins: [
+      { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+      { name: "jsdoc-js", specifier: "eslint-plugin-jsdoc" },
+    ],
     options: {
       typeAware: true,
       typeCheck: true,
@@ -29,6 +32,17 @@ export default defineConfig({
       "react/rules-of-hooks": "error",
       "react/only-export-components": ["error", { allowConstantExport: true }],
       "vite-plus/prefer-vite-plus-imports": "error",
+      "jsdoc-js/require-jsdoc": [
+        "error",
+        {
+          publicOnly: true,
+          require: {
+            ArrowFunctionExpression: true,
+            FunctionDeclaration: true,
+            FunctionExpression: true,
+          },
+        },
+      ],
       "import/extensions": ["error", "always", { ignorePackages: true }],
       "no-restricted-imports": [
         "error",
