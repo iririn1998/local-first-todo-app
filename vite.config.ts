@@ -30,6 +30,18 @@ export default defineConfig({
       "react/only-export-components": ["error", { allowConstantExport: true }],
       "vite-plus/prefer-vite-plus-imports": "error",
       "import/extensions": ["error", "always", { ignorePackages: true }],
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "react",
+              importNames: ["useMemo", "useCallback", "memo"],
+              message: "React Compiler が自動でメモ化するため不要です",
+            },
+          ],
+        },
+      ],
     },
   },
   test: {
