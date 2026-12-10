@@ -14,6 +14,7 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 | `apps/server-first-app/backend`  | `@server-first-app/backend`  | 3001（環境変数 `PORT`） |
 
 - lint・フォーマットの設定はルートの `vite.config.ts` に集約しています。パッケージ固有のルールは各パッケージに `lint` ブロックを書かず、ルートの `lint.overrides` で指定してください。
+- server-first-app のバックエンドは Node 組み込みの SQLite（`node:sqlite`）を使います。DB ファイルは `data/todo.sqlite`（環境変数 `DATABASE_PATH`）で、`vp run @server-first-app/backend#db:migrate` で作成・マイグレーションします。スキーマの変更は `src/db/migrations.ts` の末尾に追加してください。
 - 依存パッケージのバージョンは `pnpm-workspace.yaml` の catalog で管理しています。追加するときは `pnpm add <パッケージ> --filter <パッケージ名>` を使ってください。
 
 ## コマンド
