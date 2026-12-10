@@ -1,10 +1,7 @@
-import { defineConfig, lazyPlugins } from "vite-plus";
-import react, { reactCompilerPreset } from "@vitejs/plugin-react";
-import babel from "@rolldown/plugin-babel";
+import { defineConfig } from "vite-plus";
 
 // https://viteplus.dev/config/
 export default defineConfig({
-  plugins: lazyPlugins(() => [react(), babel({ presets: [reactCompilerPreset()] })]),
   fmt: {
     ignorePatterns: [],
   },
@@ -57,9 +54,5 @@ export default defineConfig({
         },
       ],
     },
-  },
-  test: {
-    environment: "happy-dom",
-    globals: true,
   },
 });

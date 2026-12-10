@@ -247,6 +247,21 @@ overrides:
 importers:
 
   .:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      eslint-plugin-jsdoc:
+        specifier: 'catalog:'
+        version: 65.7.4(eslint@10.16.0)(typescript@7.1.1-rc)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.1-rc
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.9.0(@types/node@26.6.11)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(typescript@7.1.1-rc)
+
+  apps/local-first-app/frontend:
     dependencies:
       destyle.css:
         specifier: 'catalog:'
@@ -288,18 +303,12 @@ importers:
       babel-plugin-react-compiler:
         specifier: 'catalog:'
         version: 1.0.0
-      eslint-plugin-jsdoc:
-        specifier: 'catalog:'
-        version: 65.7.4(eslint@10.16.0)(typescript@7.1.1-rc)
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
       storybook:
         specifier: 'catalog:'
         version: 11.0.3(@types/react@19.3.3)(react@19.3.1)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.1.1-rc
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.1-rc)'

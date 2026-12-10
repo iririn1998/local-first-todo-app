@@ -1,3 +1,6 @@
+packages:
+  - apps/*/*
+
 # 依存パッケージのバージョンはすべて catalog で管理する
 # - strict: catalog 外のバージョン指定を禁止し、`pnpm add` / `vp add` で追加したパッケージを自動で catalog に登録する
 # - cleanupUnusedCatalogs: どこからも参照されなくなった catalog のエントリを自動で削除する

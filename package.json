@@ -4,38 +4,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp dev",
-    "build": "vp build",
+    "dev": "vp run @local-first-app/frontend#dev",
+    "build": "vp run -r build",
     "check": "vp check",
     "lint": "vp lint",
     "format": "vp fmt",
     "format:check": "vp fmt --check",
-    "preview": "vp preview",
-    "test": "vp test run --passWithNoTests",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
-  },
-  "dependencies": {
-    "destyle.css": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:"
+    "test": "vp run -r test",
+    "storybook": "vp run @local-first-app/frontend#storybook",
+    "build-storybook": "vp run -r build-storybook"
   },
   "devDependencies": {
-    "@babel/core": "catalog:",
-    "@rolldown/plugin-babel": "catalog:",
-    "@storybook/addon-a11y": "catalog:",
-    "@storybook/addon-docs": "catalog:",
-    "@storybook/react-vite": "catalog:",
     "@types/node": "catalog:",
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "catalog:",
-    "babel-plugin-react-compiler": "catalog:",
     "eslint-plugin-jsdoc": "catalog:",
-    "happy-dom": "catalog:",
-    "storybook": "catalog:",
     "typescript": "catalog:",
-    "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "packageManager": "pnpm@12.26.0"
