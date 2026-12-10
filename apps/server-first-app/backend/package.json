@@ -12,7 +12,9 @@
   },
   "dependencies": {
     "@hono/node-server": "catalog:",
-    "hono": "catalog:"
+    "@hono/zod-validator": "catalog:",
+    "hono": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
