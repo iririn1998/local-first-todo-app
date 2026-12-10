@@ -4,14 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp run @local-first-app/frontend#dev",
+    "dev:local-first": "vp run --filter \"@local-first-app/*\" --fail-if-no-match --parallel dev",
+    "dev:server-first": "vp run --filter \"@server-first-app/*\" --fail-if-no-match --parallel dev",
     "build": "vp run -r build",
     "check": "vp check",
     "lint": "vp lint",
     "format": "vp fmt",
     "format:check": "vp fmt --check",
     "test": "vp run -r test",
-    "storybook": "vp run @local-first-app/frontend#storybook",
+    "storybook:local-first": "vp run @local-first-app/frontend#storybook",
+    "storybook:server-first": "vp run @server-first-app/frontend#storybook",
     "build-storybook": "vp run -r build-storybook"
   },
   "devDependencies": {
