@@ -2,19 +2,37 @@
 
 ローカルファーストな TODO アプリです。
 
+## 構成
+
+pnpm workspace のモノレポです。2 つのアプリケーションがあり、それぞれにフロントエンド（Vite + React）とバックエンド（Node + Hono）があります。
+
+| ディレクトリ                     | パッケージ名                 | ポート                  |
+| -------------------------------- | ---------------------------- | ----------------------- |
+| `apps/local-first-app/frontend`  | `@local-first-app/frontend`  | 5173（Storybook: 6006） |
+| `apps/local-first-app/backend`   | `@local-first-app/backend`   | 3000（環境変数 `PORT`） |
+| `apps/server-first-app/frontend` | `@server-first-app/frontend` | 5174（Storybook: 6007） |
+| `apps/server-first-app/backend`  | `@server-first-app/backend`  | 3001（環境変数 `PORT`） |
+
+- lint・フォーマットの設定はルートの `vite.config.ts` に集約しています。パッケージ固有のルールは各パッケージに `lint` ブロックを書かず、ルートの `lint.overrides` で指定してください。
+- 依存パッケージのバージョンは `pnpm-workspace.yaml` の catalog で管理しています。追加するときは `pnpm add <パッケージ> --filter <パッケージ名>` を使ってください。
+
 ## コマンド
 
-開発ツールは [Vite+](https://viteplus.dev/)（`vp`）に統一しています。ESLint・Prettier・Vitest などを直接実行せず、次のスクリプトを使ってください。
+開発ツールは [Vite+](https://viteplus.dev/)（`vp`）に統一しています。ESLint・Prettier・Vitest などを直接実行せず、ルートで次のスクリプトを使ってください。
 
-| 目的                                 | コマンド                   |
-| ------------------------------------ | -------------------------- |
-| 開発サーバー                         | `pnpm run dev`             |
-| フォーマットの確認・lint・型チェック | `pnpm run check`           |
-| 自動フォーマット                     | `pnpm run format`          |
-| テスト                               | `pnpm run test`            |
-| ビルド                               | `pnpm run build`           |
-| Storybook の開発サーバー             | `pnpm run storybook`       |
-| Storybook のビルド                   | `pnpm run build-storybook` |
+| 目的                                        | コマンド                          |
+| ------------------------------------------- | --------------------------------- |
+| 開発サーバー（local-first-app の FE + BE）  | `pnpm run dev:local-first`        |
+| 開発サーバー（server-first-app の FE + BE） | `pnpm run dev:server-first`       |
+| フォーマットの確認・lint・型チェック        | `pnpm run check`                  |
+| 自動フォーマット                            | `pnpm run format`                 |
+| テスト                                      | `pnpm run test`                   |
+| ビルド                                      | `pnpm run build`                  |
+| Storybook の開発サーバー                    | `pnpm run storybook:local-first`  |
+|                                             | `pnpm run storybook:server-first` |
+| Storybook のビルド                          | `pnpm run build-storybook`        |
+
+`test`・`build`・`build-storybook` は全パッケージに対して実行されます。1 つのパッケージだけで実行するときは `vp run <パッケージ名>#<スクリプト名>`（例: `vp run @local-first-app/backend#build`）を使ってください。
 
 変更を終える前に `check`・`test`・`build` を通してください。Storybook に関わる変更なら `build-storybook` も通してください。CI（`.github/workflows/ci.yml`）はこの 4 つを実行します。
 
@@ -25,7 +43,7 @@
 ## スタイル
 
 - destyle.css でブラウザのデフォルトスタイルをすべてリセットしています。見出しやボタンも素の状態なので、必要な見た目は明示的に指定してください。
-- グローバル CSS を追加するときは、`src/main.tsx` と `.storybook/preview.ts` の両方で読み込んでください。Storybook でも本番と同じ見た目にするためです。
+- グローバル CSS を追加するときは、各フロントエンドの `src/main.tsx` と `.storybook/preview.ts` の両方で読み込んでください。Storybook でも本番と同じ見た目にするためです。
 
 ## Storybook
 
@@ -37,5 +55,5 @@
 
 ## Git と GitHub
 
-- ブランチ名は `<type>/<内容>`（例: `chore/initial-setup`）。
+- 基本的に main ブランチで作業を行うこと。
 - コミットメッセージは Conventional Commits の type（英語）に日本語の説明を続ける（例: `docs: README をプロジェクトのタイトルのみに変更`）。
