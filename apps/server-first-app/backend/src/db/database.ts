@@ -3,6 +3,9 @@ import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { migrations } from "./migrations.ts";
 
+/** データベースファイルのパス。環境変数 `DATABASE_PATH` で変更できる */
+export const databasePath = process.env.DATABASE_PATH ?? "data/todo.sqlite";
+
 const readUserVersion = (db: DatabaseSync): number => {
   const row = db.prepare("PRAGMA user_version").get();
   return typeof row?.user_version === "number" ? row.user_version : 0;
