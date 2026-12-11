@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light dark;
+
+  --color-background: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f7f9;
+  --color-border: #e3e5e9;
+  --color-border-strong: #c4c9d0;
+  --color-text: #1f2328;
+  --color-text-muted: #5f6670;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-on-primary: #ffffff;
+  --color-focus: #2563eb;
+  --color-danger: #c4202b;
+  --color-danger-surface: #ffeceb;
+  --color-warning: #875a00;
+  --color-highlight: #e3edff;
+  --color-skeleton: #e9ebef;
+  --color-skeleton-shine: #f6f7f9;
+  --color-priority-high: #a3141f;
+  --color-priority-high-surface: #ffe9e7;
+  --color-priority-medium: #7a4d00;
+  --color-priority-medium-surface: #fff4cc;
+  --color-priority-low: #4f5862;
+  --color-priority-low-surface: #eceff3;
+
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 6%), 0 2px 6px rgb(0 0 0 / 4%);
+
+  --font-family-base:
+    system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    sans-serif;
+  --line-height-base: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #121316;
+    --color-surface: #1c1d21;
+    --color-surface-muted: #25272c;
+    --color-border: #30333a;
+    --color-border-strong: #4a4f58;
+    --color-text: #e8eaed;
+    --color-text-muted: #a1a7af;
+    --color-focus: #6ea0f5;
+    --color-danger: #f47a72;
+    --color-danger-surface: #3a1f20;
+    --color-warning: #e3b341;
+    --color-highlight: #1e2b45;
+    --color-skeleton: #2a2c32;
+    --color-skeleton-shine: #363940;
+    --color-priority-high: #ff9b94;
+    --color-priority-high-surface: #42201f;
+    --color-priority-medium: #e8bd4f;
+    --color-priority-medium-surface: #3a2f12;
+    --color-priority-low: #b7bdc5;
+    --color-priority-low-surface: #2b2e34;
+  }
+}
