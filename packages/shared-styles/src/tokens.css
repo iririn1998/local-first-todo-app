@@ -25,6 +25,26 @@
   --color-priority-low: #4f5862;
   --color-priority-low-surface: #eceff3;
 
+  --size-1: 1px;
+  --size-2: 2px;
+  --size-4: 4px;
+  --size-6: 6px;
+  --size-8: 8px;
+  --size-10: 10px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-16: 16px;
+  --size-20: 20px;
+  --size-24: 24px;
+  --size-32: 32px;
+  --size-40: 40px;
+  --size-48: 48px;
+  --size-64: 64px;
+
+  --border-width: var(--size-1);
+  --focus-ring-width: var(--size-2);
+  --focus-ring-offset: var(--size-2);
+
   --radius-small: 6px;
   --radius-medium: 12px;
   --shadow-card: 0 1px 2px rgb(0 0 0 / 6%), 0 2px 6px rgb(0 0 0 / 4%);
