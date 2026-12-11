@@ -1,0 +1,12 @@
+{
+  "name": "@packages/shared-styles",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./global.css": "./src/global.css"
+  },
+  "dependencies": {
+    "destyle.css": "catalog:"
+  }
+}
