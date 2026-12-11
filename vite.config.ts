@@ -35,7 +35,7 @@ export default defineConfig({
     },
     overrides: [
       {
-        files: ["apps/*/frontend/**"],
+        files: ["apps/*/frontend/**", "packages/ui/**"],
         plugins: ["react"],
         rules: {
           "react/function-component-definition": [
