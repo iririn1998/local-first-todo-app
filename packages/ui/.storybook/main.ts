@@ -1,7 +1,1 @@
-import { defineMain } from "@storybook/react-vite/node";
-
-export default defineMain({
-  framework: "@storybook/react-vite",
-  stories: ["../src/**/*.@(mdx|stories.@(ts|tsx))"],
-  addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
-});
+export { default } from "@packages/config/storybook/main.config";
