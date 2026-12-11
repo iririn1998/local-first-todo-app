@@ -13,6 +13,7 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 | `apps/server-first-app/frontend` | `@server-first-app/frontend` | 5174（Storybook: 6007） |
 | `apps/server-first-app/backend`  | `@server-first-app/backend`  | 3001（環境変数 `PORT`） |
 
+- tsconfig と Vite の共通設定は `packages/config`（`@packages/config`）に置いています。各パッケージの tsconfig は `extends` で、`vite.config.ts` は `mergeConfig` で共通設定を読み込み、パッケージ固有の設定だけを書いてください。設定ファイルは `.ts` で書いてください（tsconfig は TypeScript が JSON しか読めないため `.json`）。
 - lint・フォーマットの設定はルートの `vite.config.ts` に集約しています。パッケージ固有のルールは各パッケージに `lint` ブロックを書かず、ルートの `lint.overrides` で指定してください。
 - server-first-app のバックエンドは Node 組み込みの SQLite（`node:sqlite`）を使います。DB ファイルは `data/todo.sqlite`（環境変数 `DATABASE_PATH`）で、`vp run @server-first-app/backend#db:migrate` で作成・マイグレーションします。スキーマの変更は `src/db/migrations.ts` の末尾に追加してください。
 - 依存パッケージのバージョンは `pnpm-workspace.yaml` の catalog で管理しています。追加するときは `pnpm add <パッケージ> --filter <パッケージ名>` を使ってください。
