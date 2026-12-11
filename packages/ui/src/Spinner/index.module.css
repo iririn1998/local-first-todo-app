@@ -1,0 +1,38 @@
+.spinner {
+  flex-shrink: 0;
+  animation:
+    spin var(--duration-spin) linear infinite,
+    appear var(--duration-short) ease-out both;
+}
+
+.track {
+  stroke-opacity: var(--opacity-subtle);
+}
+
+.medium {
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.small {
+  width: var(--size-14);
+  height: var(--size-14);
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: spin calc(var(--duration-spin) * 2) linear infinite;
+  }
+}

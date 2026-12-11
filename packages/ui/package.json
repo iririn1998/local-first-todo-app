@@ -12,6 +12,9 @@
     "storybook": "storybook dev -p 6008",
     "build-storybook": "storybook build"
   },
+  "dependencies": {
+    "clsx": "catalog:"
+  },
   "devDependencies": {
     "@packages/config": "workspace:*",
     "@packages/shared-styles": "workspace:*",
