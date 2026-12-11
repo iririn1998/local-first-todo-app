@@ -6,6 +6,7 @@
   "exports": {
     "./storybook/main.config": "./storybook/main.config.ts",
     "./storybook/preview.config": "./storybook/preview.config.ts",
+    "./stylelint/base.config": "./stylelint/base.config.ts",
     "./tsconfig/base.json": "./tsconfig/base.json",
     "./tsconfig/node.json": "./tsconfig/node.json",
     "./tsconfig/react.json": "./tsconfig/react.json",
@@ -28,6 +29,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "storybook": "catalog:",
+    "stylelint": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
