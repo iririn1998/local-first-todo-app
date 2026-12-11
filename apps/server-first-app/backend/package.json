@@ -17,6 +17,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@packages/config": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }
