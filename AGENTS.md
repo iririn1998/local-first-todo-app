@@ -13,8 +13,8 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 | `apps/server-first-app/frontend` | `@server-first-app/frontend` | 5174（Storybook: 6007） |
 | `apps/server-first-app/backend`  | `@server-first-app/backend`  | 3001（環境変数 `PORT`） |
 
-- tsconfig・Vite・Storybook の共通設定は `packages/config`（`@packages/config`）に置いています。各パッケージの tsconfig は `extends` で、`vite.config.ts` は `mergeConfig` で共通設定を読み込み、パッケージ固有の設定だけを書いてください。`.storybook/main.ts` と `.storybook/preview.ts` は共通設定を再エクスポートし、`preview.ts` ではグローバル CSS だけを読み込んでください。設定ファイルは `.ts` で書いてください（tsconfig は TypeScript が JSON しか読めないため `.json`）。
-- lint・フォーマットの設定はルートの `vite.config.ts` に集約しています。パッケージ固有のルールは各パッケージに `lint` ブロックを書かず、ルートの `lint.overrides` で指定してください。
+- tsconfig・Vite・Storybook・Stylelint の共通設定は `packages/config`（`@packages/config`）に置いています。各パッケージの tsconfig は `extends` で、`vite.config.ts` は `mergeConfig` で共通設定を読み込み、パッケージ固有の設定だけを書いてください。`.storybook/main.ts` と `.storybook/preview.ts` は共通設定を再エクスポートし、`preview.ts` ではグローバル CSS だけを読み込んでください。設定ファイルは `.ts` で書いてください（tsconfig は TypeScript が JSON しか読めないため `.json`）。
+- lint・フォーマットの設定はルートの `vite.config.ts` に集約しています。パッケージ固有のルールは各パッケージに `lint` ブロックを書かず、ルートの `lint.overrides` で指定してください。CSS だけは Vite+ で lint できないため Stylelint を使っています（`check` で一緒に実行されます）。ルールは `packages/config` の共通設定に書き、ルートの `stylelint.config.ts` にはこのリポジトリ固有の設定（対象外のファイルや例外）だけを書いてください。
 - server-first-app のバックエンドは Node 組み込みの SQLite（`node:sqlite`）を使います。DB ファイルは `data/todo.sqlite`（環境変数 `DATABASE_PATH`）で、`vp run @server-first-app/backend#db:migrate` で作成・マイグレーションします。スキーマの変更は `src/db/migrations.ts` の末尾に追加してください。
 - 依存パッケージのバージョンは `pnpm-workspace.yaml` の catalog で管理しています。追加するときは `pnpm add <パッケージ> --filter <パッケージ名>` を使ってください。
 
@@ -46,7 +46,8 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 
 ## スタイル
 
-- 全パッケージで共有するグローバル CSS は `packages/shared-styles`（`@packages/shared-styles`）に置いています。`reset.css`（リセット）・`tokens.css`（色・角丸・影・フォントなどのデザイントークンを CSS カスタムプロパティで定義）・`base.css`（ベーススタイルとユーティリティクラス）を、`global.css` がこの順に `@import` しています。読み込む側では `@packages/shared-styles/global.css` だけを読み込み、個別のファイルは読み込まないでください。共有のスタイルを追加するときは、ファイルを作って `global.css` に `@import` を足してください。
+- 全パッケージで共有するグローバル CSS は `packages/shared-styles`（`@packages/shared-styles`）に置いています。`reset.css`（リセット）・`tokens.css`（色・角丸・影・アニメーションの秒数・フォントなどのデザイントークンを CSS カスタムプロパティで定義）・`base.css`（ベーススタイルとユーティリティクラス）を、`global.css` がこの順に `@import` しています。読み込む側では `@packages/shared-styles/global.css` だけを読み込み、個別のファイルは読み込まないでください。共有のスタイルを追加するときは、ファイルを作って `global.css` に `@import` を足してください。
+- TSX では寸法を数値で渡さず、CSS 側で `tokens.css` のトークンを使ってください。
 - `reset.css` は destyle.css でブラウザのデフォルトスタイルをすべてリセットしています。見出しやボタンも素の状態なので、必要な見た目は明示的に指定してください。
 - グローバル CSS を追加するときは、各フロントエンドの `src/main.tsx` と `.storybook/preview.ts` の両方で読み込んでください（`packages/ui` は `.storybook/preview.ts` だけ）。Storybook でも本番と同じ見た目にするためです。アプリ固有のグローバル CSS は各フロントエンドの `src/index.css` に置いてください。
 
