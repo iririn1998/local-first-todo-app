@@ -294,9 +294,9 @@ importers:
 
   apps/local-first-app/frontend:
     dependencies:
-      destyle.css:
-        specifier: 'catalog:'
-        version: 4.0.1
+      '@packages/shared-styles':
+        specifier: workspace:*
+        version: link:../../../packages/shared-styles
       react:
         specifier: 'catalog:'
         version: 19.3.1
