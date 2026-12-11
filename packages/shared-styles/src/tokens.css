@@ -61,6 +61,14 @@
     system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
     sans-serif;
   --line-height-base: 1.6;
+
+  --font-title: 700 1.75rem / var(--line-height-base) var(--font-family-base);
+  --font-heading: 600 1rem / var(--line-height-base) var(--font-family-base);
+  --font-body: 400 1rem / var(--line-height-base) var(--font-family-base);
+  --font-body-small: 400 0.875rem / var(--line-height-base) var(--font-family-base);
+  --font-label: 600 0.875rem / var(--line-height-base) var(--font-family-base);
+  --font-label-small: 600 0.8125rem / var(--line-height-base) var(--font-family-base);
+  --font-caption: 400 0.75rem / var(--line-height-base) var(--font-family-base);
 }
 
 @media (prefers-color-scheme: dark) {
