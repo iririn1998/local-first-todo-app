@@ -1,15 +1,12 @@
-import { defineConfig, lazyPlugins } from "vite-plus";
-import react, { reactCompilerPreset } from "@vitejs/plugin-react";
-import babel from "@rolldown/plugin-babel";
+import { defineConfig, mergeConfig } from "vite-plus";
+import reactConfig from "@packages/config/vite/react.config";
 
-export default defineConfig({
-  plugins: lazyPlugins(() => [react(), babel({ presets: [reactCompilerPreset()] })]),
-  server: {
-    port: 5174,
-    strictPort: true,
-  },
-  test: {
-    environment: "happy-dom",
-    globals: true,
-  },
-});
+export default mergeConfig(
+  reactConfig,
+  defineConfig({
+    server: {
+      port: 5174,
+      strictPort: true,
+    },
+  }),
+);

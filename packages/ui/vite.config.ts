@@ -1,16 +1,13 @@
-import { defineConfig, lazyPlugins } from "vite-plus";
-import react, { reactCompilerPreset } from "@vitejs/plugin-react";
-import babel from "@rolldown/plugin-babel";
+import { defineConfig, mergeConfig } from "vite-plus";
+import reactConfig from "@packages/config/vite/react.config";
 
-export default defineConfig({
-  plugins: lazyPlugins(() => [react(), babel({ presets: [reactCompilerPreset()] })]),
-  pack: {
-    entry: ["src/index.ts"],
-    platform: "browser",
-    format: "esm",
-  },
-  test: {
-    environment: "happy-dom",
-    globals: true,
-  },
-});
+export default mergeConfig(
+  reactConfig,
+  defineConfig({
+    pack: {
+      entry: ["src/index.ts"],
+      platform: "browser",
+      format: "esm",
+    },
+  }),
+);

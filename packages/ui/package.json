@@ -13,17 +13,13 @@
     "build-storybook": "storybook build"
   },
   "devDependencies": {
-    "@babel/core": "catalog:",
     "@packages/config": "workspace:*",
-    "@rolldown/plugin-babel": "catalog:",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-docs": "catalog:",
     "@storybook/react-vite": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "catalog:",
-    "babel-plugin-react-compiler": "catalog:",
     "destyle.css": "catalog:",
     "happy-dom": "catalog:",
     "react": "catalog:",
