@@ -1,4 +1,7 @@
 {
   "extends": "./tsconfig/node.json",
-  "include": ["vite"]
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM"]
+  },
+  "include": ["vite", "storybook"]
 }
