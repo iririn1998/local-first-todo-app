@@ -44,8 +44,9 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 
 ## スタイル
 
-- destyle.css でブラウザのデフォルトスタイルをすべてリセットしています。見出しやボタンも素の状態なので、必要な見た目は明示的に指定してください。
-- グローバル CSS を追加するときは、各フロントエンドの `src/main.tsx` と `.storybook/preview.ts` の両方で読み込んでください。Storybook でも本番と同じ見た目にするためです。
+- 全パッケージで共有するグローバル CSS は `packages/shared-styles`（`@packages/shared-styles`）に置いています。`reset.css`（リセット）・`tokens.css`（色・角丸・影・フォントなどのデザイントークンを CSS カスタムプロパティで定義）・`base.css`（ベーススタイルとユーティリティクラス）を、`global.css` がこの順に `@import` しています。読み込む側では `@packages/shared-styles/global.css` だけを読み込み、個別のファイルは読み込まないでください。共有のスタイルを追加するときは、ファイルを作って `global.css` に `@import` を足してください。
+- `reset.css` は destyle.css でブラウザのデフォルトスタイルをすべてリセットしています。見出しやボタンも素の状態なので、必要な見た目は明示的に指定してください。
+- グローバル CSS を追加するときは、各フロントエンドの `src/main.tsx` と `.storybook/preview.ts` の両方で読み込んでください（`packages/ui` は `.storybook/preview.ts` だけ）。Storybook でも本番と同じ見た目にするためです。アプリ固有のグローバル CSS は各フロントエンドの `src/index.css` に置いてください。
 
 ## Storybook
 
