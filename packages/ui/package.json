@@ -14,10 +14,10 @@
   },
   "devDependencies": {
     "@packages/config": "workspace:*",
+    "@packages/shared-styles": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "destyle.css": "catalog:",
     "happy-dom": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

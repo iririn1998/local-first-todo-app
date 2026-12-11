@@ -451,6 +451,9 @@ importers:
       '@packages/config':
         specifier: workspace:*
         version: link:../config
+      '@packages/shared-styles':
+        specifier: workspace:*
+        version: link:../shared-styles
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -460,9 +463,6 @@ importers:
       '@types/react-dom':
         specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.3)
-      destyle.css:
-        specifier: 'catalog:'
-        version: 4.0.1
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
