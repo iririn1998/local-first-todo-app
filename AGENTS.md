@@ -41,6 +41,7 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 ## コーディング規約
 
 - JSDoc以外のコメントは原則として書かない。変更の背景はコミットメッセージに書き、振る舞いはテストコードで表す。
+- `export default` は使わず、名前付きエクスポートにする。ただし `vite.config.ts` や `.storybook/main.ts`・`.storybook/preview.ts` など、ツールが default export を要求する設定ファイルは除く。
 
 ## スタイル
 
