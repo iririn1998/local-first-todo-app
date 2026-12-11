@@ -1,0 +1,56 @@
+import { clsx } from "clsx";
+import { useTransition } from "react";
+import {
+  Button as AriaButton,
+  type ButtonProps as AriaButtonProps,
+  composeRenderProps,
+  type PressEvent,
+} from "react-aria-components";
+import styles from "./index.module.css";
+import { Spinner } from "../Spinner/index.tsx";
+
+type ButtonProps = Omit<AriaButtonProps, "onPress" | "isPending"> & {
+  /** 見た目の種類 */
+  variant?: "primary" | "secondary" | "ghost" | "danger";
+  /** 大きさ */
+  size?: "medium" | "small";
+  /** 押したときに呼ばれる。Promise を返すと、解決するまで処理中になり、押せなくなってスピナーを表示する */
+  onPress?: (event: PressEvent) => void | Promise<void>;
+};
+
+/** アプリ全体で使うボタン。React Aria Components の Button をもとにしている */
+export const Button = ({
+  variant = "secondary",
+  size = "medium",
+  onPress,
+  className,
+  children,
+  ...props
+}: ButtonProps) => {
+  const [isPending, startTransition] = useTransition();
+
+  return (
+    <AriaButton
+      {...props}
+      isPending={isPending}
+      onPress={
+        onPress &&
+        ((event) => {
+          startTransition(async () => {
+            await onPress(event);
+          });
+        })
+      }
+      className={composeRenderProps(className, (className) =>
+        clsx(styles.button, styles[variant], styles[size], className),
+      )}
+    >
+      {composeRenderProps(children, (children, { isPending }) => (
+        <>
+          <span className={styles.label}>{children}</span>
+          {isPending && <Spinner className={styles.spinner} size={size} />}
+        </>
+      ))}
+    </AriaButton>
+  );
+};
