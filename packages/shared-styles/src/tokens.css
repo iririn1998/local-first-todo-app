@@ -52,6 +52,11 @@
   --opacity-disabled: 0.5;
   --opacity-subtle: 0.25;
 
+  --duration-short: 0.15s;
+  --duration-medium: 0.2s;
+  --duration-long: 0.3s;
+  --duration-spin: 0.8s;
+
   --font-family-base:
     system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
     sans-serif;
