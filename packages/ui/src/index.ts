@@ -4,3 +4,4 @@ export { Button } from "./Button/index.tsx";
 export { Card } from "./Card/index.tsx";
 export { EmptyState } from "./EmptyState/index.tsx";
 export { Skeleton } from "./Skeleton/index.tsx";
+export { TextField } from "./TextField/index.tsx";
