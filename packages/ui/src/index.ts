@@ -5,6 +5,7 @@ export { Button } from "./Button/index.tsx";
 export { Card } from "./Card/index.tsx";
 export { Checkbox } from "./Checkbox/index.tsx";
 export { EmptyState } from "./EmptyState/index.tsx";
+export { Menu } from "./Menu/index.tsx";
 export { Modal } from "./Modal/index.tsx";
 export { SegmentedControl } from "./SegmentedControl/index.tsx";
 export { Select } from "./Select/index.tsx";

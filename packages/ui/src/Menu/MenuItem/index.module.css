@@ -1,0 +1,36 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  padding: var(--size-6) var(--size-12);
+  border-radius: var(--radius-xsmall);
+  font: var(--font-body-small);
+  outline: none;
+  cursor: default;
+  transition: background-color var(--duration-short);
+}
+
+.item[data-focused] {
+  background-color: var(--color-surface-muted);
+  transition: none;
+}
+
+.item[data-pressed] {
+  background-color: var(--color-surface-pressed);
+}
+
+.item[data-disabled] {
+  opacity: var(--opacity-disabled);
+}
+
+.danger {
+  color: var(--color-danger);
+}
+
+.danger[data-focused] {
+  background-color: var(--color-danger-surface);
+}
+
+.danger[data-pressed] {
+  background-color: var(--color-danger-surface-pressed);
+}

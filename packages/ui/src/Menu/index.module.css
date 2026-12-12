@@ -1,0 +1,25 @@
+.popover {
+  min-width: calc(var(--size-64) * 2);
+  padding: var(--size-4);
+  overflow: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.popover[data-exiting] {
+  animation: fade-out var(--duration-short) forwards;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.menu {
+  display: grid;
+  gap: var(--size-2);
+  outline: none;
+}
