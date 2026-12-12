@@ -13,8 +13,8 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 | `apps/server-first-app/frontend` | `@server-first-app/frontend` | 5174（Storybook: 6007） |
 | `apps/server-first-app/backend`  | `@server-first-app/backend`  | 3001（環境変数 `PORT`） |
 
-- tsconfig・Vite・lint・Storybook・Stylelint の共通設定は `packages/config`（`@packages/config`）に置いています。各パッケージの tsconfig は `extends` で、`vite.config.ts` は `mergeConfig` で共通設定を読み込み、パッケージ固有の設定だけを書いてください。`.storybook/main.ts` と `.storybook/preview.ts` は共通設定を再エクスポートし、`preview.ts` ではグローバル CSS だけを読み込んでください。設定ファイルは `.ts` で書いてください（tsconfig は TypeScript が JSON しか読めないため `.json`）。
-- lint と型チェックは、各パッケージの `lint` スクリプト（`vp lint`）でパッケージごとに実行します。ルートも 1 つのパッケージとして扱い、ルートの `lint` はルート直下のファイルだけを対象にしています。lint の設定は `packages/config/lint` に書き、`packages/config/vite` の共通設定を通して各パッケージの `vite.config.ts` に読み込まれます。パッケージ固有の設定は各パッケージの `vite.config.ts` の `lint.overrides` に書いてください（`mergeConfig` は配列を連結するため、`lint.rules` の値を直接上書きできません）。`vp check` はどこで実行してもルートの `lint` を使うので、パッケージの lint には使わないでください。フォーマットの設定はルートの `vite.config.ts` にあり、ルートで一括して確認します。
+- tsconfig・Vite・lint・フォーマット・Storybook・Stylelint の共通設定は `packages/config`（`@packages/config`）に置いています。各パッケージの tsconfig は `extends` で、`vite.config.ts` は `mergeConfig` で共通設定を読み込み、パッケージ固有の設定だけを書いてください。`.storybook/main.ts` と `.storybook/preview.ts` は共通設定を再エクスポートし、`preview.ts` ではグローバル CSS だけを読み込んでください。設定ファイルは `.ts` で書いてください（tsconfig は TypeScript が JSON しか読めないため `.json`）。
+- lint（型チェックを含む）とフォーマットは、各パッケージのスクリプトでパッケージごとに実行します（`lint` は `vp lint`、`fmt` は `vp fmt`、`fmt:check` は `vp fmt --check`）。ルートも 1 つのパッケージとして扱い、ルートのこれらのスクリプトはルート直下のファイルだけを対象にしています。設定は `packages/config/lint`・`packages/config/fmt` に書き、`packages/config/vite` の共通設定を通して各パッケージの `vite.config.ts` に読み込まれます。パッケージ固有の設定は各パッケージの `vite.config.ts` の `lint.overrides`・`fmt.overrides` に書いてください（`mergeConfig` は配列を連結するため、`lint.rules` の値を直接上書きできません）。`vp check` はどこで実行してもルートの設定を使うので、パッケージの lint やフォーマットの確認には使わないでください。
 - CSS は Vite+ で lint できないため Stylelint を使っています。CSS を置くパッケージには `stylelint.config.ts` を置いて `packages/config` の共通設定を読み込み、パッケージ固有の例外だけを書いてください。`lint` スクリプトでは `vp lint` と一緒に `stylelint "**/*.css"` を実行します（server-first-app のフロントエンドは作業中のため対象外）。
 - server-first-app のバックエンドは Node 組み込みの SQLite（`node:sqlite`）を使います。DB ファイルは `data/todo.sqlite`（環境変数 `DATABASE_PATH`）で、`vp run @server-first-app/backend#db:migrate` で作成・マイグレーションします。スキーマの変更は `src/db/migrations.ts` の末尾に追加してください。
 - 依存パッケージのバージョンは `pnpm-workspace.yaml` の catalog で管理しています。追加するときは `pnpm add <パッケージ> --filter <パッケージ名>` を使ってください。
@@ -35,7 +35,7 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 |                                             | `pnpm run storybook:server-first` |
 | Storybook のビルド                          | `pnpm run build-storybook`        |
 
-`check` の lint と、`test`・`build`・`build-storybook` は全パッケージに対して実行されます。`check` の lint は結果をキャッシュするので、変更のないパッケージはやり直しません。1 つのパッケージだけで実行するときは `vp run <パッケージ名>#<スクリプト名>`（例: `vp run @local-first-app/backend#build`）を使ってください。
+`check`・`format`・`test`・`build`・`build-storybook` は全パッケージに対して実行されます。`check` は結果をキャッシュするので、変更のないパッケージはやり直しません。1 つのパッケージだけで実行するときは `vp run <パッケージ名>#<スクリプト名>`（例: `vp run @local-first-app/backend#build`）を使ってください。
 
 変更を終える前に `check`・`test`・`build` を通してください。Storybook に関わる変更なら `build-storybook` も通してください。CI（`.github/workflows/ci.yml`）はこの 4 つを実行します。
 
