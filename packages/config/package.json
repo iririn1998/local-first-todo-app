@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./lint/react.config": "./lint/react.config.ts",
     "./storybook/main.config": "./storybook/main.config.ts",
     "./storybook/preview.config": "./storybook/preview.config.ts",
     "./stylelint/base.config": "./stylelint/base.config.ts",
