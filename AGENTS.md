@@ -43,6 +43,7 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 - JSDoc以外のコメントは原則として書かない。変更の背景はコミットメッセージに書き、振る舞いはテストコードで表す。
 - `export default` は使わず、名前付きエクスポートにする。ただし `vite.config.ts` や `.storybook/main.ts`・`.storybook/preview.ts` など、ツールが default export を要求する設定ファイルは除く。
 - `packages/ui` のコンポーネントは、コンポーネント名のフォルダを作り、本体を `index.tsx` に置く（例: `src/Button/index.tsx`）。CSS Modules とストーリーも同じフォルダに `index.module.css`・`index.stories.tsx` として置き、公開するものは `src/index.ts` から再エクスポートする。
+- コンポーネントに `className`・`style` を渡さない。見た目はコンポーネントの props（`variant` など）で切り替え、配置や大きさは親の要素で決める。React Aria Components の部品にだけは渡してよく、`Aria` を付けた名前で import する（例: `Button as AriaButton`）。oxlint の `react/forbid-component-props` で検査している（server-first-app は対象外）。
 
 ## スタイル
 
