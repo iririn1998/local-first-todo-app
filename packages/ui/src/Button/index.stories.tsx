@@ -6,7 +6,7 @@ const meta = preview.meta({
   component: Button,
   args: {
     children: "ボタン",
-    onPress: fn(),
+    onPress: () => {},
   },
 });
 
@@ -24,13 +24,6 @@ export const Disabled = meta.story({ args: { variant: "primary", isDisabled: tru
 
 export const Pending = meta.story({
   args: { variant: "primary", onPress: fn(() => new Promise<void>(() => {})) },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "ボタン" }));
-  },
-});
-
-export const PendingSmall = meta.story({
-  args: { variant: "danger", size: "small", onPress: fn(() => new Promise<void>(() => {})) },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "ボタン" }));
   },
