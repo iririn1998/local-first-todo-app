@@ -7,7 +7,9 @@
     "./global.css": "./src/global.css"
   },
   "scripts": {
-    "lint": "vp lint && stylelint \"**/*.css\""
+    "lint": "vp lint && stylelint \"**/*.css\"",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check"
   },
   "dependencies": {
     "destyle.css": "catalog:"

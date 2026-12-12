@@ -8,6 +8,8 @@
     "build": "vp build",
     "preview": "vp preview",
     "lint": "vp lint",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
     "test": "vp test run --passWithNoTests",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"

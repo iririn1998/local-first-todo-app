@@ -9,6 +9,8 @@
   "scripts": {
     "build": "vp pack",
     "lint": "vp lint && stylelint \"**/*.css\"",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
     "test": "vp test run --passWithNoTests",
     "storybook": "storybook dev -p 6008"
   },

@@ -8,6 +8,8 @@
     "build": "vp pack",
     "start": "node dist/index.mjs",
     "lint": "vp lint",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
     "test": "vp test run --passWithNoTests",
     "db:migrate": "vpx src/db/migrate.ts"
   },

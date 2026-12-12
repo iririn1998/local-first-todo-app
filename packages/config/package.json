@@ -17,7 +17,9 @@
     "./vite/react.config": "./vite/react.config.ts"
   },
   "scripts": {
-    "lint": "vp lint"
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check"
   },
   "dependencies": {
     "@babel/core": "catalog:",
