@@ -8,7 +8,7 @@
     "dev:server-first": "vp run --filter \"@server-first-app/*\" --fail-if-no-match --parallel dev",
     "build": "vp run -r build",
     "check": "vp fmt --check && vp run -r --cache lint",
-    "lint": "vp lint && stylelint \"**/*.css\"",
+    "lint": "vp lint",
     "format": "vp fmt",
     "format:check": "vp fmt --check",
     "test": "vp run -r test",
@@ -20,7 +20,6 @@
   "devDependencies": {
     "@packages/config": "workspace:*",
     "@types/node": "catalog:",
-    "stylelint": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   },

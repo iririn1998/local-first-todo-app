@@ -3,5 +3,11 @@
   "compilerOptions": {
     "types": ["node", "vite/client", "vite-plus/test/globals"]
   },
-  "include": ["src", ".storybook/main.ts", ".storybook/preview.ts", "vite.config.ts"]
+  "include": [
+    "src",
+    ".storybook/main.ts",
+    ".storybook/preview.ts",
+    "vite.config.ts",
+    "stylelint.config.ts"
+  ]
 }

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "vp pack",
-    "lint": "vp lint",
+    "lint": "vp lint && stylelint \"**/*.css\"",
     "test": "vp test run --passWithNoTests",
     "storybook": "storybook dev -p 6008"
   },
@@ -26,6 +26,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "storybook": "catalog:",
+    "stylelint": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
