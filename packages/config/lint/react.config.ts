@@ -25,5 +25,16 @@ export const reactLintConfig = {
         ],
       },
     ],
+    "react/forbid-component-props": [
+      "error",
+      {
+        forbid: ["className", "style"].map((propName) => ({
+          propName,
+          allowedForPatterns: ["Aria*"],
+          message:
+            "コンポーネントの見た目は親から変えず、props（variant など）で切り替えてください。配置や大きさは親の要素で決めます。React Aria Components の部品には Aria を付けた名前で import すれば渡せます",
+        })),
+      },
+    ],
   },
 } satisfies Omit<OxlintOverride, "files">;

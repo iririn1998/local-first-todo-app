@@ -39,6 +39,13 @@ export default defineConfig({
         files: ["apps/*/frontend/**", "packages/ui/**"],
         ...reactLintConfig,
       },
+      {
+        files: ["apps/server-first-app/frontend/**"],
+        plugins: ["react"],
+        rules: {
+          "react/forbid-component-props": "off",
+        },
+      },
     ],
   },
 });
