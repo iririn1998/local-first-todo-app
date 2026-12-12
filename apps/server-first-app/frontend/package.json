@@ -16,11 +16,13 @@
   },
   "dependencies": {
     "@packages/shared-styles": "workspace:*",
+    "hono": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "devDependencies": {
     "@packages/config": "workspace:*",
+    "@server-first-app/backend": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

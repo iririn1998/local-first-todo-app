@@ -368,6 +368,9 @@ importers:
       '@packages/shared-styles':
         specifier: workspace:*
         version: link:../../../packages/shared-styles
+      hono:
+        specifier: 'catalog:'
+        version: 5.0.0
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -378,6 +381,9 @@ importers:
       '@packages/config':
         specifier: workspace:*
         version: link:../../../packages/config
+      '@server-first-app/backend':
+        specifier: workspace:*
+        version: link:../backend
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
