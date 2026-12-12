@@ -48,6 +48,7 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 
 - 全パッケージで共有するグローバル CSS は `packages/shared-styles`（`@packages/shared-styles`）に置いています。`reset.css`（リセット）・`tokens.css`（色・角丸・影・アニメーションの秒数・フォントなどのデザイントークンを CSS カスタムプロパティで定義）・`base.css`（ベーススタイルとユーティリティクラス）を、`global.css` がこの順に `@import` しています。読み込む側では `@packages/shared-styles/global.css` だけを読み込み、個別のファイルは読み込まないでください。共有のスタイルを追加するときは、ファイルを作って `global.css` に `@import` を足してください。
 - TSX では寸法を数値で渡さず、CSS 側で `tokens.css` のトークンを使ってください。
+- ホバー・押下・処理中などの状態は、表示するときは瞬時に、隠すときだけフェードアウトさせてください。トランジションは変化後の状態の指定で決まるので、元の状態にだけ `transition` を書き、表示後の状態では `transition-property` を絞るか `none` にします（例: `packages/ui` の Button）。
 - `reset.css` は destyle.css でブラウザのデフォルトスタイルをすべてリセットしています。見出しやボタンも素の状態なので、必要な見た目は明示的に指定してください。
 - グローバル CSS を追加するときは、各フロントエンドの `src/main.tsx` と `.storybook/preview.ts` の両方で読み込んでください（`packages/ui` は `.storybook/preview.ts` だけ）。Storybook でも本番と同じ見た目にするためです。アプリ固有のグローバル CSS は各フロントエンドの `src/index.css` に置いてください。
 
