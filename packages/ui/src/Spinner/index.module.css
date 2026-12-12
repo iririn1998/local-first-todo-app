@@ -1,8 +1,6 @@
 .spinner {
   flex-shrink: 0;
-  animation:
-    spin var(--duration-spin) linear infinite,
-    appear var(--duration-short) ease-out both;
+  animation: spin var(--duration-spin) linear infinite;
 }
 
 .track {
@@ -25,14 +23,8 @@
   }
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .spinner {
-    animation: spin calc(var(--duration-spin) * 2) linear infinite;
+    animation-duration: calc(var(--duration-spin) * 2);
   }
 }
