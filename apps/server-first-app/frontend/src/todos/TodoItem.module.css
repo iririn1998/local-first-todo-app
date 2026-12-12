@@ -1,0 +1,51 @@
+[data-removing] :is(.check, .summary, .priority, .due) {
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+
+.check {
+  display: inline-flex;
+  vertical-align: top;
+}
+
+.title {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.due {
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.due[data-status="today"] {
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+.due[data-status="overdue"] {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.overdue {
+  font-size: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
