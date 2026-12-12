@@ -1,0 +1,80 @@
+.checkbox {
+  display: inline-flex;
+  align-items: start;
+  gap: var(--size-8);
+  cursor: pointer;
+}
+
+.checkbox[data-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.checkbox[data-pending] {
+  cursor: progress;
+}
+
+.indicator {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+  margin-block: calc((1lh - var(--size-16)) / 2);
+  border-radius: var(--radius-xsmall);
+}
+
+.checkbox[data-focus-visible] .indicator {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: inherit;
+  background-color: var(--color-surface);
+  transition-property: background-color, border-color;
+  transition-duration: var(--duration-short);
+}
+
+.checkbox[data-hovered] .box {
+  border-color: var(--color-primary);
+  transition-property: background-color;
+}
+
+.checkbox[data-selected] .box {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  transition-property: none;
+}
+
+.checkbox[data-pending] .box {
+  opacity: 0;
+  transition: opacity var(--duration-short);
+}
+
+.check {
+  width: var(--size-4);
+  height: var(--size-8);
+  border: solid var(--color-on-primary);
+  border-width: 0 var(--size-2) var(--size-2) 0;
+  opacity: 0;
+  translate: 0 calc(var(--size-1) * -1);
+  rotate: 45deg;
+  transition: opacity var(--duration-short);
+}
+
+.checkbox[data-selected] .check {
+  opacity: 1;
+  transition: none;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-primary);
+}
