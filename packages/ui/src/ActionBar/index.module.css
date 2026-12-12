@@ -1,0 +1,36 @@
+.container {
+  opacity: 0;
+  visibility: hidden;
+  transition-property: opacity, visibility;
+  transition-duration: var(--duration-short);
+}
+
+.container[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.actionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-8) var(--size-16);
+  padding: var(--size-8) var(--size-8) var(--size-8) var(--size-16);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+  pointer-events: auto;
+}
+
+.label {
+  font: var(--font-label-small);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4);
+}

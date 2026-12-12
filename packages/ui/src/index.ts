@@ -1,3 +1,4 @@
+export { ActionBar } from "./ActionBar/index.tsx";
 export { Alert } from "./Alert/index.tsx";
 export { AlertDialog } from "./AlertDialog/index.tsx";
 export { Badge } from "./Badge/index.tsx";
