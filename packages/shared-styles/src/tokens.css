@@ -21,6 +21,7 @@
   --color-warning: #875a00;
   --color-warning-surface: #fff4cc;
   --color-highlight: #e3edff;
+  --color-backdrop: rgb(0 0 0 / 40%);
   --color-skeleton: #e9ebef;
   --color-skeleton-shine: #f6f7f9;
   --color-priority-high: #a3141f;
@@ -99,6 +100,7 @@
     --color-warning: #e3b341;
     --color-warning-surface: #3a2f12;
     --color-highlight: #1e2b45;
+    --color-backdrop: rgb(0 0 0 / 60%);
     --color-skeleton: #2a2c32;
     --color-skeleton-shine: #363940;
     --color-priority-high: #ff9b94;
