@@ -40,4 +40,12 @@ export const reactLintConfig = {
       },
     ],
   },
+  overrides: [
+    {
+      files: ["**/index.tsx"],
+      rules: {
+        "react/no-multi-comp": "error",
+      },
+    },
+  ],
 } satisfies OxlintConfig;
