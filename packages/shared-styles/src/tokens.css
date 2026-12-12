@@ -18,6 +18,7 @@
   --color-danger-surface: #ffeceb;
   --color-danger-surface-pressed: #ffd9d6;
   --color-warning: #875a00;
+  --color-warning-surface: #fff4cc;
   --color-highlight: #e3edff;
   --color-skeleton: #e9ebef;
   --color-skeleton-shine: #f6f7f9;
@@ -89,6 +90,7 @@
     --color-danger-surface: #3a1f20;
     --color-danger-surface-pressed: #4a2627;
     --color-warning: #e3b341;
+    --color-warning-surface: #3a2f12;
     --color-highlight: #1e2b45;
     --color-skeleton: #2a2c32;
     --color-skeleton-shine: #363940;
