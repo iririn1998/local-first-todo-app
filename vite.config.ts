@@ -1,4 +1,5 @@
 import { defineConfig } from "vite-plus";
+import { reactLintConfig } from "@packages/config/lint/react.config";
 
 // https://viteplus.dev/config/
 export default defineConfig({
@@ -36,30 +37,7 @@ export default defineConfig({
     overrides: [
       {
         files: ["apps/*/frontend/**", "packages/ui/**"],
-        plugins: ["react"],
-        rules: {
-          "react/function-component-definition": [
-            "error",
-            {
-              namedComponents: "arrow-function",
-              unnamedComponents: "arrow-function",
-            },
-          ],
-          "react/rules-of-hooks": "error",
-          "react/only-export-components": ["error", { allowConstantExport: true }],
-          "no-restricted-imports": [
-            "error",
-            {
-              paths: [
-                {
-                  name: "react",
-                  importNames: ["useMemo", "useCallback", "memo"],
-                  message: "React Compiler が自動でメモ化するため不要です",
-                },
-              ],
-            },
-          ],
-        },
+        ...reactLintConfig,
       },
     ],
   },
