@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./lint/base.config": "./lint/base.config.ts",
     "./lint/react.config": "./lint/react.config.ts",
     "./storybook/main.config": "./storybook/main.config.ts",
     "./storybook/preview.config": "./storybook/preview.config.ts",
@@ -21,7 +22,8 @@
     "@storybook/addon-docs": "catalog:",
     "@storybook/react-vite": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "babel-plugin-react-compiler": "catalog:"
+    "babel-plugin-react-compiler": "catalog:",
+    "eslint-plugin-jsdoc": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
