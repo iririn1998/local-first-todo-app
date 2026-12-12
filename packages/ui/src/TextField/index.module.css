@@ -21,17 +21,10 @@
   border-radius: var(--radius-small);
   background-color: var(--color-surface);
   font: var(--font-body);
-  transition: border-color var(--duration-short);
 }
 
 .input::placeholder {
   color: var(--color-text-muted);
-}
-
-.input[data-focused] {
-  border-color: var(--color-focus);
-  outline-offset: 0;
-  transition: none;
 }
 
 .input[data-disabled] {
