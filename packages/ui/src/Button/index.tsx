@@ -36,9 +36,10 @@ export const Button = ({
       onPress={
         onPress &&
         ((event) => {
-          startTransition(async () => {
-            await onPress(event);
-          });
+          const result = onPress(event);
+          if (result instanceof Promise) {
+            startTransition(() => result);
+          }
         })
       }
       className={composeRenderProps(className, (className) =>
