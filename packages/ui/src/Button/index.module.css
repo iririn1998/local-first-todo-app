@@ -55,6 +55,10 @@
   background-color: var(--color-primary-hover);
 }
 
+.primary[data-pressed] {
+  background-color: var(--color-primary-pressed);
+}
+
 .secondary {
   border-color: var(--color-border-strong);
   background-color: var(--color-surface);
@@ -63,6 +67,10 @@
 
 .secondary[data-hovered] {
   background-color: var(--color-surface-muted);
+}
+
+.secondary[data-pressed] {
+  background-color: var(--color-surface-pressed);
 }
 
 .ghost {
@@ -74,10 +82,19 @@
   color: var(--color-text);
 }
 
+.ghost[data-pressed] {
+  background-color: var(--color-surface-pressed);
+  color: var(--color-text);
+}
+
 .danger {
   color: var(--color-danger);
 }
 
 .danger[data-hovered] {
   background-color: var(--color-danger-surface);
+}
+
+.danger[data-pressed] {
+  background-color: var(--color-danger-surface-pressed);
 }
