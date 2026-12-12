@@ -43,7 +43,8 @@
 .spinner {
   position: absolute;
   inset: 0;
-  margin: auto;
+  display: grid;
+  place-items: center;
 }
 
 .medium {

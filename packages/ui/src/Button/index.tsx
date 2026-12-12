@@ -9,7 +9,7 @@ import {
 import styles from "./index.module.css";
 import { Spinner } from "../Spinner/index.tsx";
 
-type ButtonProps = Omit<AriaButtonProps, "onPress" | "isPending"> & {
+type ButtonProps = Omit<AriaButtonProps, "onPress" | "isPending" | "className" | "style"> & {
   /** 見た目の種類 */
   variant?: "primary" | "secondary" | "ghost" | "danger";
   /** 大きさ */
@@ -23,7 +23,6 @@ export const Button = ({
   variant = "secondary",
   size = "medium",
   onPress,
-  className,
   children,
   ...props
 }: ButtonProps) => {
@@ -42,14 +41,16 @@ export const Button = ({
           }
         })
       }
-      className={composeRenderProps(className, (className) =>
-        clsx(styles.button, styles[variant], styles[size], className),
-      )}
+      className={clsx(styles.button, styles[variant], styles[size])}
     >
       {composeRenderProps(children, (children, { isPending }) => (
         <>
           <span className={styles.label}>{children}</span>
-          {isPending && <Spinner className={styles.spinner} size={size} />}
+          {isPending && (
+            <span className={styles.spinner}>
+              <Spinner size={size} />
+            </span>
+          )}
         </>
       ))}
     </AriaButton>
