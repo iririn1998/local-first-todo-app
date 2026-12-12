@@ -1,0 +1,117 @@
+.select {
+  display: grid;
+  gap: var(--size-4);
+}
+
+.side {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--size-8);
+}
+
+.label {
+  font: var(--font-label-small);
+  color: var(--color-text-muted);
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-12);
+  min-width: 0;
+  padding: calc(var(--size-6) - var(--border-width)) var(--size-12);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
+  font: var(--font-body);
+  text-align: start;
+  transition: background-color var(--duration-short);
+}
+
+.trigger[data-hovered],
+.select[data-open] .trigger {
+  background-color: var(--color-surface-muted);
+  transition: none;
+}
+
+.trigger[data-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value[data-placeholder] {
+  color: var(--color-text-muted);
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: var(--size-6);
+  height: var(--size-6);
+  border: solid var(--color-text-muted);
+  border-width: 0 var(--size-2) var(--size-2) 0;
+  translate: 0 calc(var(--size-2) * -1);
+  rotate: 45deg;
+}
+
+.popover {
+  min-width: var(--trigger-width);
+  padding: var(--size-4);
+  overflow: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.popover[data-exiting] {
+  animation: fade-out var(--duration-short) forwards;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.listBox {
+  display: grid;
+  gap: var(--size-2);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-12);
+  padding: var(--size-4) var(--size-8);
+  border-radius: var(--radius-xsmall);
+  outline: none;
+  cursor: default;
+  transition: background-color var(--duration-short);
+}
+
+.item[data-focused] {
+  background-color: var(--color-surface-muted);
+  transition: none;
+}
+
+.item[data-selected] {
+  color: var(--color-primary);
+}
+
+.item[data-selected]::after {
+  content: "";
+  width: var(--size-4);
+  height: var(--size-8);
+  border: solid currentColor;
+  border-width: 0 var(--size-2) var(--size-2) 0;
+  translate: 0 calc(var(--size-2) * -1);
+  rotate: 45deg;
+}
