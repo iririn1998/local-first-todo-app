@@ -1,10 +1,11 @@
 .spinner {
+  display: inline-block;
   flex-shrink: 0;
+  border: var(--size-2) solid
+    color-mix(in srgb, currentColor calc(var(--opacity-subtle) * 100%), transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
   animation: spin var(--duration-spin) linear infinite;
-}
-
-.track {
-  stroke-opacity: var(--opacity-subtle);
 }
 
 .medium {
