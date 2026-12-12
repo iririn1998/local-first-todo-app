@@ -14,7 +14,7 @@ type TableCellProps = Omit<AriaCellProps, "className" | "style"> & {
   allowsTextInput?: boolean;
 };
 
-/** 表の本体のセル。内容は 1 行目の文字の位置で揃う。複数の列にまたがるときは `colSpan` を指定する */
+/** 表の本体のセル。内容は上下中央に揃う。複数の列にまたがるときは `colSpan` を指定する */
 export const TableCell = ({
   allowsTextInput = false,
   colSpan = 1,

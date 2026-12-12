@@ -3,7 +3,7 @@
   font: var(--font-label-xsmall);
   color: var(--color-text-muted);
   text-align: start;
-  vertical-align: baseline;
+  vertical-align: middle;
   white-space: nowrap;
 }
 

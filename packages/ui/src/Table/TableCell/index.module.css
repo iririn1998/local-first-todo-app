@@ -2,7 +2,7 @@
   padding: var(--size-12) var(--table-cell-padding-inline);
   font: var(--font-body);
   text-align: start;
-  vertical-align: baseline;
+  vertical-align: middle;
 }
 
 .cell:first-child {
