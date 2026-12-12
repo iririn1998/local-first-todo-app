@@ -4,6 +4,7 @@ export { Button } from "./Button/index.tsx";
 export { Card } from "./Card/index.tsx";
 export { Checkbox } from "./Checkbox/index.tsx";
 export { EmptyState } from "./EmptyState/index.tsx";
+export { SegmentedControl } from "./SegmentedControl/index.tsx";
 export { Select } from "./Select/index.tsx";
 export { Skeleton } from "./Skeleton/index.tsx";
 export { TextField } from "./TextField/index.tsx";

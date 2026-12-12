@@ -1,0 +1,44 @@
+.segmentedControl {
+  display: inline-flex;
+  gap: var(--size-2);
+  padding: var(--size-2);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface-muted);
+}
+
+.segmentedControl[data-disabled] {
+  opacity: var(--opacity-disabled);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-6);
+  padding: var(--size-4) var(--size-12);
+  border-radius: var(--radius-xsmall);
+  font: var(--font-label-small);
+  color: var(--color-text-muted);
+  transition-property: background-color, color, box-shadow;
+  transition-duration: var(--duration-short);
+}
+
+.item[data-hovered] {
+  color: var(--color-text);
+  transition-property: background-color, box-shadow;
+}
+
+.item[data-selected] {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+  transition-property: none;
+}
+
+.item[data-disabled] {
+  cursor: not-allowed;
+}
+
+.count {
+  font: var(--font-caption);
+  font-variant-numeric: tabular-nums;
+}
