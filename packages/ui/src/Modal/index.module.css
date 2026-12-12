@@ -1,0 +1,50 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--size-16);
+  background-color: var(--color-backdrop);
+}
+
+.overlay[data-exiting] {
+  animation: fade-out var(--duration-short) ease-in forwards;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.modal {
+  width: 100%;
+  max-width: calc(var(--size-64) * 9);
+  max-height: 100%;
+  overflow-y: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.dialog {
+  display: grid;
+  gap: var(--size-16);
+  padding: var(--size-24);
+  outline: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-12);
+  margin-top: calc(var(--size-8) * -1);
+  margin-right: calc(var(--size-12) * -1);
+}
+
+.title {
+  font: var(--font-heading);
+}
