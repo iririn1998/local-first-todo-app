@@ -77,6 +77,7 @@
   --font-body-small: 400 0.875rem / var(--line-height-base) var(--font-family-base);
   --font-label: 600 0.875rem / var(--line-height-base) var(--font-family-base);
   --font-label-small: 600 0.8125rem / var(--line-height-base) var(--font-family-base);
+  --font-label-xsmall: 600 0.75rem / var(--line-height-base) var(--font-family-base);
   --font-caption: 400 0.75rem / var(--line-height-base) var(--font-family-base);
 }
 
