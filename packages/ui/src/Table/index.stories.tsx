@@ -1,6 +1,7 @@
 import preview from "../../.storybook/preview.ts";
 import { Badge } from "../Badge/index.tsx";
 import { Button } from "../Button/index.tsx";
+import { Checkbox } from "../Checkbox/index.tsx";
 import { TextField } from "../TextField/index.tsx";
 import { Table } from "./index.tsx";
 
@@ -83,4 +84,37 @@ export const WithTextInput = meta.story({ args: { children: renderTable({ editin
 
 export const Narrow = meta.story({
   globals: { viewport: { value: "mobile1", isRotated: false } },
+});
+
+export const Selectable = meta.story({
+  args: {
+    selectionMode: "multiple",
+    defaultSelectedKeys: ["2"],
+    children: (
+      <>
+        <Table.Header>
+          <Table.Column>
+            <Checkbox slot="selection" />
+          </Table.Column>
+          <Table.Column width="fill" isRowHeader>
+            タイトル
+          </Table.Column>
+          <Table.Column>状態</Table.Column>
+        </Table.Header>
+        <Table.Body>
+          {tasks.map((task) => (
+            <Table.Row key={task.id} id={task.id}>
+              <Table.Cell>
+                <Checkbox slot="selection" />
+              </Table.Cell>
+              <Table.Cell>{task.title}</Table.Cell>
+              <Table.Cell>
+                <Badge>{task.status}</Badge>
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </>
+    ),
+  },
 });

@@ -11,6 +11,7 @@ type TableProps = Omit<AriaTableProps, "className" | "style">;
 /**
  * 行と列で情報を並べる表。`aria-label` で名前を指定し、`Table.Header` と `Table.Body` を children で渡す。
  * 表の中は矢印キーでセルを移動する。幅が足りないときは横にスクロールする。
+ * `selectionMode="multiple"` で行を選べるようにし、`Checkbox` に `slot="selection"` を付けて列の見出しと行に置くと、全選択と行の選択のチェックボックスになる。
  * React Aria Components の Table をもとにしている
  * @example
  * <Table aria-label="タスク">

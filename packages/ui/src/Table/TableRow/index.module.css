@@ -7,7 +7,7 @@
   border-top: var(--border-width) solid var(--color-border);
 }
 
-.row[data-highlighted] {
+.row:is([data-highlighted], [data-selected]) {
   background-color: var(--color-highlight);
   transition: none;
 }
