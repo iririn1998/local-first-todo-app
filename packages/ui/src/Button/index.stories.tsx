@@ -20,6 +20,14 @@ export const Danger = meta.story({ args: { variant: "danger" } });
 
 export const Small = meta.story({ args: { size: "small" } });
 
+export const Circle = meta.story({
+  args: { variant: "ghost", shape: "circle", "aria-label": "操作", children: "⋯" },
+});
+
+export const SmallCircle = meta.story({
+  args: { variant: "ghost", size: "small", shape: "circle", "aria-label": "操作", children: "⋯" },
+});
+
 export const Disabled = meta.story({ args: { variant: "primary", isDisabled: true } });
 
 export const Pending = meta.story({

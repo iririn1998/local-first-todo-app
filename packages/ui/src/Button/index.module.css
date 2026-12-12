@@ -57,6 +57,19 @@
   font: var(--font-label-small);
 }
 
+.circle {
+  padding-inline: 0;
+  border-radius: var(--radius-full);
+}
+
+.circle.medium {
+  width: calc(var(--size-8) * 2 + 1lh);
+}
+
+.circle.small {
+  width: calc(var(--size-4) * 2 + 1lh);
+}
+
 .primary {
   background-color: var(--color-primary);
   color: var(--color-on-primary);

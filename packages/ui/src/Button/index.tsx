@@ -14,6 +14,8 @@ type ButtonProps = Omit<AriaButtonProps, "onPress" | "isPending" | "className" |
   variant?: "primary" | "secondary" | "ghost" | "danger";
   /** 大きさ */
   size?: "medium" | "small";
+  /** 形。`circle` は記号やアイコンだけのボタンに使い、正円にする。名前は `aria-label` で指定する */
+  shape?: "rounded" | "circle";
   /** 押したときに呼ばれる。Promise を返すと、解決するまで処理中になり、押せなくなってスピナーを表示する */
   onPress?: (event: PressEvent) => void | Promise<void>;
 };
@@ -22,6 +24,7 @@ type ButtonProps = Omit<AriaButtonProps, "onPress" | "isPending" | "className" |
 export const Button = ({
   variant = "secondary",
   size = "medium",
+  shape = "rounded",
   onPress,
   children,
   ...props
@@ -41,7 +44,12 @@ export const Button = ({
           }
         })
       }
-      className={clsx(styles.button, styles[variant], styles[size])}
+      className={clsx(
+        styles.button,
+        styles[variant],
+        styles[size],
+        shape === "circle" && styles.circle,
+      )}
     >
       {composeRenderProps(children, (children, { isPending }) => (
         <>
