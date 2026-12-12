@@ -1,0 +1,32 @@
+.skeleton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 1em;
+  border-radius: var(--radius-xsmall);
+  background: linear-gradient(
+      100deg,
+      var(--color-skeleton) 40%,
+      var(--color-skeleton-shine) 50%,
+      var(--color-skeleton) 60%
+    )
+    fixed;
+  background-size: 200vw 100%;
+  animation: shimmer var(--duration-shimmer) ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100vw 0;
+  }
+
+  to {
+    background-position: -100vw 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
