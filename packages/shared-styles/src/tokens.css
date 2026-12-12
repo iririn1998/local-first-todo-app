@@ -14,6 +14,7 @@
   --color-primary-pressed: #1e40af;
   --color-on-primary: #ffffff;
   --color-focus: #2563eb;
+  --color-neutral-surface: #eceef2;
   --color-danger: #c4202b;
   --color-danger-surface: #ffeceb;
   --color-danger-surface-pressed: #ffd9d6;
@@ -58,7 +59,6 @@
 
   --opacity-disabled: 0.5;
   --opacity-subtle: 0.25;
-  --opacity-faint: 0.12;
 
   --duration-short: 0.15s;
   --duration-medium: 0.2s;
@@ -92,6 +92,7 @@
     --color-text: #e8eaed;
     --color-text-muted: #a1a7af;
     --color-focus: #6ea0f5;
+    --color-neutral-surface: #2c2e34;
     --color-danger: #f47a72;
     --color-danger-surface: #3a1f20;
     --color-danger-surface-pressed: #4a2627;

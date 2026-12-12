@@ -3,11 +3,7 @@
   align-items: center;
   padding: var(--size-2) var(--size-8);
   border-radius: var(--radius-xsmall);
-  background-color: color-mix(
-    in srgb,
-    var(--badge-color) calc(var(--opacity-faint) * 100%),
-    transparent
-  );
+  background-color: var(--badge-surface);
   font: var(--font-label-xsmall);
   color: var(--badge-color);
   white-space: nowrap;
@@ -15,12 +11,15 @@
 
 .neutral {
   --badge-color: var(--color-text-muted);
+  --badge-surface: var(--color-neutral-surface);
 }
 
 .warning {
   --badge-color: var(--color-warning);
+  --badge-surface: var(--color-warning-surface);
 }
 
 .danger {
   --badge-color: var(--color-danger);
+  --badge-surface: var(--color-danger-surface);
 }
