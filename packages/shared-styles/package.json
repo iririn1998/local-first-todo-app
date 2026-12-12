@@ -7,13 +7,15 @@
     "./global.css": "./src/global.css"
   },
   "scripts": {
-    "lint": "stylelint \"**/*.css\""
+    "lint": "vp lint && stylelint \"**/*.css\""
   },
   "dependencies": {
     "destyle.css": "catalog:"
   },
   "devDependencies": {
     "@packages/config": "workspace:*",
-    "stylelint": "catalog:"
+    "@types/node": "catalog:",
+    "stylelint": "catalog:",
+    "vite-plus": "catalog:"
   }
 }
