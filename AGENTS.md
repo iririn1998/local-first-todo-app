@@ -14,7 +14,7 @@ pnpm workspace のモノレポです。2 つのアプリケーションがあり
 | `apps/server-first-app/backend`  | `@server-first-app/backend`  | 3001（環境変数 `PORT`） |
 
 - tsconfig・Vite・Storybook・Stylelint の共通設定は `packages/config`（`@packages/config`）に置いています。各パッケージの tsconfig は `extends` で、`vite.config.ts` は `mergeConfig` で共通設定を読み込み、パッケージ固有の設定だけを書いてください。`.storybook/main.ts` と `.storybook/preview.ts` は共通設定を再エクスポートし、`preview.ts` ではグローバル CSS だけを読み込んでください。設定ファイルは `.ts` で書いてください（tsconfig は TypeScript が JSON しか読めないため `.json`）。
-- lint・フォーマットの設定はルートの `vite.config.ts` に集約しています。パッケージ固有のルールは各パッケージに `lint` ブロックを書かず、ルートの `lint.overrides` で指定してください。CSS だけは Vite+ で lint できないため Stylelint を使っています（`check` で一緒に実行されます）。ルールは `packages/config` の共通設定に書き、ルートの `stylelint.config.ts` にはこのリポジトリ固有の設定（対象外のファイルや例外）だけを書いてください。
+- lint・フォーマットの設定はルートの `vite.config.ts` に集約しています。`vp check` はルートの `lint` しか読まないため、各パッケージに `lint` ブロックは書かないでください。一部のパッケージにだけ必要なルール（React 向けのルールなど）は `packages/config/lint` に `files` を持たない設定として書き、ルートの `lint.overrides` で対象のファイルを指定して読み込んでください。CSS だけは Vite+ で lint できないため Stylelint を使っています（`check` で一緒に実行されます）。ルールは `packages/config` の共通設定に書き、ルートの `stylelint.config.ts` にはこのリポジトリ固有の設定（対象外のファイルや例外）だけを書いてください。
 - server-first-app のバックエンドは Node 組み込みの SQLite（`node:sqlite`）を使います。DB ファイルは `data/todo.sqlite`（環境変数 `DATABASE_PATH`）で、`vp run @server-first-app/backend#db:migrate` で作成・マイグレーションします。スキーマの変更は `src/db/migrations.ts` の末尾に追加してください。
 - 依存パッケージのバージョンは `pnpm-workspace.yaml` の catalog で管理しています。追加するときは `pnpm add <パッケージ> --filter <パッケージ名>` を使ってください。
 
