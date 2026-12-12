@@ -1,4 +1,5 @@
 import { defineConfig } from "vite-plus";
+import { baseLintConfig } from "../lint/base.config.ts";
 
 /** Node で動かすバックエンドで共通の Vite 設定。`src/index.ts` を ESM にバンドルする */
 export default defineConfig({
@@ -7,4 +8,5 @@ export default defineConfig({
     platform: "node",
     format: "esm",
   },
+  lint: baseLintConfig,
 });

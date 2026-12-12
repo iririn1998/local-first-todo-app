@@ -8,5 +8,15 @@ export default mergeConfig(
       port: 5174,
       strictPort: true,
     },
+    lint: {
+      overrides: [
+        {
+          files: ["**"],
+          rules: {
+            "react/forbid-component-props": "off",
+          },
+        },
+      ],
+    },
   }),
 );

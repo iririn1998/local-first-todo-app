@@ -3,5 +3,5 @@
   "compilerOptions": {
     "lib": ["ES2023", "DOM"]
   },
-  "include": ["vite", "storybook", "stylelint", "lint"]
+  "include": ["vite", "storybook", "stylelint", "lint", "vite.config.ts"]
 }

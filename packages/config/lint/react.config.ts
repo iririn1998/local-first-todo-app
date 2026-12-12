@@ -1,9 +1,12 @@
-import type { OxlintOverride } from "vite-plus/lint";
+import type { OxlintConfig } from "vite-plus/lint";
+import { baseLintConfig } from "./base.config.ts";
 
-/** React を使うパッケージで共通の lint 設定。ルートの `vite.config.ts` の `lint.overrides` で対象のファイルを指定して使う */
+/** React を使うパッケージで共通の lint 設定。{@link baseLintConfig} に React 向けのルールを加える */
 export const reactLintConfig = {
-  plugins: ["react"],
+  ...baseLintConfig,
+  plugins: [...baseLintConfig.plugins, "react"],
   rules: {
+    ...baseLintConfig.rules,
     "react/function-component-definition": [
       "error",
       {
@@ -37,4 +40,4 @@ export const reactLintConfig = {
       },
     ],
   },
-} satisfies Omit<OxlintOverride, "files">;
+} satisfies OxlintConfig;

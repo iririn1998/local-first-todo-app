@@ -275,9 +275,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
-      eslint-plugin-jsdoc:
-        specifier: 'catalog:'
-        version: 65.7.4(eslint@10.16.0)(typescript@7.1.1-rc)
       stylelint:
         specifier: 'catalog:'
         version: 18.2.0

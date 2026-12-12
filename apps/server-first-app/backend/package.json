@@ -7,6 +7,7 @@
     "dev": "vpx --watch src/index.ts",
     "build": "vp pack",
     "start": "node dist/index.mjs",
+    "lint": "vp lint",
     "test": "vp test run --passWithNoTests",
     "db:migrate": "vpx src/db/migrate.ts"
   },
