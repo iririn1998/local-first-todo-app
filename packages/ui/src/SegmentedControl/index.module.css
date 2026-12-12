@@ -4,6 +4,7 @@
   padding: var(--size-2);
   border-radius: var(--radius-small);
   background-color: var(--color-surface-muted);
+  isolation: isolate;
 }
 
 .segmentedControl[data-disabled] {
@@ -32,6 +33,10 @@
   color: var(--color-text);
   box-shadow: var(--shadow-card);
   transition-property: none;
+}
+
+.item[data-focus-visible] {
+  z-index: 1;
 }
 
 .item[data-disabled] {
