@@ -1,4 +1,4 @@
-import { type ReactNode, use, useEffect } from "react";
+import { type ReactNode, use, useEffect, useRef } from "react";
 import { TableStateContext as AriaTableStateContext } from "react-aria-components";
 
 type TextInputScopeProps = {
@@ -9,11 +9,16 @@ type TextInputScopeProps = {
 /** フォーカスが中にある間、表のキーボード操作を止め、矢印キーや Tab キーを中の入力欄に任せる */
 export const TextInputScope = ({ children }: TextInputScopeProps) => {
   const setKeyboardNavigationDisabled = use(AriaTableStateContext)?.setKeyboardNavigationDisabled;
+  const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => () => setKeyboardNavigationDisabled?.(false), [setKeyboardNavigationDisabled]);
+  useEffect(() => {
+    if (ref.current?.contains(document.activeElement)) setKeyboardNavigationDisabled?.(true);
+    return () => setKeyboardNavigationDisabled?.(false);
+  }, [setKeyboardNavigationDisabled]);
 
   return (
     <div
+      ref={ref}
       onFocus={() => setKeyboardNavigationDisabled?.(true)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
