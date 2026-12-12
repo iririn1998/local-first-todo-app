@@ -9,8 +9,7 @@
   "scripts": {
     "build": "vp pack",
     "test": "vp test run --passWithNoTests",
-    "storybook": "storybook dev -p 6008",
-    "build-storybook": "storybook build"
+    "storybook": "storybook dev -p 6008"
   },
   "dependencies": {
     "clsx": "catalog:",
