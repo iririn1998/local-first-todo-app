@@ -1,0 +1,11 @@
+.message {
+  font: var(--font-body-small);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-8);
+}
