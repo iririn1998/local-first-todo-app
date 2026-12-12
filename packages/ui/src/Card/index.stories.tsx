@@ -9,5 +9,3 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story();
-
-export const NoPadding = meta.story({ args: { padding: "none" } });

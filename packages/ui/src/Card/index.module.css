@@ -1,11 +1,7 @@
 .card {
-  overflow: hidden;
+  padding: var(--size-16);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-medium);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-card);
-}
-
-.medium {
-  padding: var(--size-16);
 }
