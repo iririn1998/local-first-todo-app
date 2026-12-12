@@ -12,6 +12,7 @@
     "./tsconfig/base.json": "./tsconfig/base.json",
     "./tsconfig/node.json": "./tsconfig/node.json",
     "./tsconfig/react.json": "./tsconfig/react.json",
+    "./vite/base.config": "./vite/base.config.ts",
     "./vite/node.config": "./vite/node.config.ts",
     "./vite/react.config": "./vite/react.config.ts"
   },
