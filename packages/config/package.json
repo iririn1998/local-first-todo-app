@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./fmt/base.config": "./fmt/base.config.ts",
     "./lint/base.config": "./lint/base.config.ts",
     "./storybook/main.config": "./storybook/main.config.ts",
     "./storybook/preview.config": "./storybook/preview.config.ts",
