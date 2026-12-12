@@ -64,6 +64,7 @@
   --duration-medium: 0.2s;
   --duration-long: 0.3s;
   --duration-spin: 0.8s;
+  --duration-shimmer: 1.6s;
 
   --font-family-base:
     system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
