@@ -1,0 +1,10 @@
+.container {
+  overflow-x: auto;
+}
+
+.table {
+  --table-padding-inline: var(--size-16);
+  --table-cell-padding-inline: var(--size-8);
+
+  width: 100%;
+}

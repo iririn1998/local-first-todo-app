@@ -1,0 +1,19 @@
+.cell {
+  padding: var(--size-12) var(--table-cell-padding-inline);
+  font: var(--font-body);
+  text-align: start;
+  vertical-align: baseline;
+}
+
+.cell:first-child {
+  padding-inline-start: var(--table-padding-inline);
+}
+
+.cell:last-child {
+  padding-inline-end: var(--table-padding-inline);
+}
+
+.cell[data-focus-visible] {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}

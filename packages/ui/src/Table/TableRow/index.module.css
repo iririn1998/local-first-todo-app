@@ -1,0 +1,18 @@
+.row {
+  transition: background-color var(--duration-long);
+  view-transition-name: match-element;
+}
+
+.row + .row {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.row[data-highlighted] {
+  background-color: var(--color-highlight);
+  transition: none;
+}
+
+.row[data-focus-visible] {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}

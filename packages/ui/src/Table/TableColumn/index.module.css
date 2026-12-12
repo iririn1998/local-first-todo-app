@@ -1,0 +1,26 @@
+.column {
+  padding: var(--size-6) var(--table-cell-padding-inline);
+  font: var(--font-label-xsmall);
+  color: var(--color-text-muted);
+  text-align: start;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.column:first-child {
+  padding-inline-start: var(--table-padding-inline);
+}
+
+.column:last-child {
+  padding-inline-end: var(--table-padding-inline);
+}
+
+.column[data-focus-visible] {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+.fill {
+  width: 100%;
+  min-width: calc(var(--size-64) * 3);
+}
